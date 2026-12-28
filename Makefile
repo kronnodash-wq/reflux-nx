@@ -16,7 +16,7 @@ CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++17
 LDFLAGS  := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
 LIBDIRS  := $(PORTLIBS) $(LIBNX)
-LIBS     := $(shell $(PREFIX)pkg-config --static --libs SDL2_image SDL2_mixer SDL2_ttf sdl2) -lnx -lm
+LIBS     := -lSDL2_image -lSDL2_mixer -lSDL2_ttf -lSDL2 -lfreetype -lharfbuzz -lfreetype -lpng -ljpeg -lbz2 -lz -lEGL -lGLESv2 -lglapi -ldrm_nouveau -lnx -lm
 
 CFILES   := $(foreach dir,$(SOURCES),$(wildcard $(dir)/*.c))
 CPPFILES := $(foreach dir,$(SOURCES),$(wildcard $(dir)/*.cpp))
