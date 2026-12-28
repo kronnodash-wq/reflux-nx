@@ -1,0 +1,28 @@
+name: Build Switch NRO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fix Makefile tabs
+        run: sed -i 's/^  /\t/' Makefile
+
+      - name: Compile NRO with devkitA64
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/src" -w /src devkitpro/devkita64:latest bash -c "
+            dkp-pacman -Sy --noconfirm switch-dev switch-sdl2 switch-sdl2_image switch-sdl2_mixer switch-sdl2_ttf &&
+            make -j\$(nproc)
+          "
+
+      - name: Upload NRO Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: reflux-switch-nro
+          path: "*.nro"
