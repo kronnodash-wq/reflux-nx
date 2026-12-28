@@ -16,7 +16,7 @@ CFLAGS   := -g -Wall -O2 -ffunction-sections $(ARCH) -D__SWITCH__
 CXXFLAGS := $(CFLAGS) -fno-rtti -fno-exceptions -std=gnu++17
 LDFLAGS  := -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(notdir $*.map)
 
-LIBS     := -lSDL2_image -lSDL2_mixer -lSDL2_ttf -lSDL2 -lpng -ljpeg -lfreetype -lbz2 -lz -lnx -lm
+LIBS     := -lSDL2_image -lSDL2_mixer -lSDL2_ttf -lSDL2 -lfreetype -lharfbuzz -lfreetype -lpng -ljpeg -lbz2 -lz -lnx -lm
 
 LIBDIRS  := $(PORTLIBS) $(LIBNX)
 CFILES   := $(foreach dir,$(SOURCES),$(wildcard $(dir)/*.c))
